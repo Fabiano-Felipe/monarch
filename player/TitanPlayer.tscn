@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://titan_player_001"]
+
+[ext_resource type="Script" path="res://player/TitanPlayer.gd" id="1"]
+[ext_resource type="AudioStream" path="res://player/jump.wav" id="2"]
+[ext_resource type="Texture2D" path="res://gui/touch_button_left.webp" id="3"]
+[ext_resource type="Texture2D" path="res://gui/touch_button_right.webp" id="4"]
+[ext_resource type="Texture2D" path="res://gui/touch_button_jump.webp" id="5"]
+[ext_resource type="Texture2D" path="res://gui/touch_button_fire.webp" id="6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 22.0
+height = 44.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_axe"]
+radius = 120.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_whip"]
+size = Vector2(300.0, 50.0)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_frost"]
+radius = 100.0
+
+; ── root ──────────────────────────────────────────────────────────────────────
+[node name="TitanPlayer" type="CharacterBody2D"]
+collision_layer = 1
+collision_mask = 30
+floor_constant_speed = true
+platform_on_leave = 2
+script = ExtResource("1")
+
+; ── sprite (frames + scale set at runtime by TitanPlayer.gd) ─────────────────
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -28)
+
+; ── camera ────────────────────────────────────────────────────────────────────
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(0, -28)
+offset = Vector2(0, 50)
+process_callback = 0
+limit_left = -715
+limit_top = -250
+limit_right = 1425
+limit_bottom = 690
+
+; ── main collision ────────────────────────────────────────────────────────────
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("CapsuleShape2D_body")
+
+; ── slope detector (stops sliding on slopes when standing still) ──────────────
+[node name="PlatformDetector" type="RayCast2D" parent="."]
+target_position = Vector2(0, 6)
+collision_mask = 8
+
+; ── audio ─────────────────────────────────────────────────────────────────────
+[node name="Jump" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2")
+volume_db = -3.0
+
+[node name="SFXAttack" type="AudioStreamPlayer2D" parent="."]
+bus = "SFX"
+
+; ── Godzilla: atomic beam ─────────────────────────────────────────────────────
+[node name="BeamRayCast" type="RayCast2D" parent="."]
+enabled = false
+target_position = Vector2(400, 0)
+collision_mask = 2
+
+[node name="BeamParticles" type="CPUParticles2D" parent="."]
+emitting = false
+one_shot = true
+amount = 60
+lifetime = 0.4
+explosiveness = 0.9
+direction = Vector2(1, 0)
+spread = 12.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 200.0
+initial_velocity_max = 400.0
+color = Color(0.4, 0.85, 1.0, 1)
+
+[node name="GroundCrackParticles" type="CPUParticles2D" parent="."]
+emitting = false
+one_shot = true
+amount = 30
+lifetime = 0.6
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 70.0
+gravity = Vector2(0, 200)
+initial_velocity_min = 80.0
+initial_velocity_max = 180.0
+color = Color(0.55, 0.45, 0.35, 1)
+
+; ── KingKong: axe slam ────────────────────────────────────────────────────────
+[node name="AxeArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="AxeCollision" type="CollisionShape2D" parent="AxeArea"]
+position = Vector2(60, 30)
+shape = SubResource("CircleShape2D_axe")
+
+[node name="ShockwaveParticles" type="CPUParticles2D" parent="."]
+emitting = false
+one_shot = true
+amount = 50
+lifetime = 0.5
+explosiveness = 1.0
+direction = Vector2(0, -1)
+spread = 80.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 100.0
+initial_velocity_max = 250.0
+color = Color(1.0, 0.7, 0.0, 1)
+
+; ── SkarKing: whip ────────────────────────────────────────────────────────────
+[node name="WhipArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="WhipCollision" type="CollisionShape2D" parent="WhipArea"]
+position = Vector2(150, 0)
+shape = SubResource("RectangleShape2D_whip")
+
+[node name="WhipParticles" type="CPUParticles2D" parent="."]
+emitting = false
+one_shot = true
+amount = 40
+lifetime = 0.35
+explosiveness = 0.8
+direction = Vector2(1, 0)
+spread = 20.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 150.0
+initial_velocity_max = 350.0
+color = Color(0.85, 0.1, 0.1, 1)
+
+; ── Shimo: frost breath ───────────────────────────────────────────────────────
+[node name="FrostArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="FrostCollision" type="CollisionShape2D" parent="FrostArea"]
+position = Vector2(100, 0)
+shape = SubResource("CircleShape2D_frost")
+
+[node name="FrostParticles" type="CPUParticles2D" parent="."]
+emitting = false
+one_shot = true
+amount = 55
+lifetime = 0.5
+explosiveness = 0.9
+direction = Vector2(1, 0)
+spread = 45.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 120.0
+initial_velocity_max = 280.0
+color = Color(0.6, 0.9, 1.0, 1)
+
+; ── touch controls (portrait 1080x1920) ───────────────────────────────────────
+[node name="UI" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Left" type="TouchScreenButton" parent="UI"]
+position = Vector2(60, 1680)
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("3")
+passby_press = true
+action = "move_left"
+visibility_mode = 1
+
+[node name="Right" type="TouchScreenButton" parent="UI"]
+position = Vector2(260, 1680)
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("4")
+passby_press = true
+action = "move_right"
+visibility_mode = 1
+
+[node name="JumpBtn" type="TouchScreenButton" parent="UI"]
+position = Vector2(860, 1680)
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("5")
+action = "jump"
+visibility_mode = 1
+
+[node name="AttackBtn" type="TouchScreenButton" parent="UI"]
+position = Vector2(860, 1480)
+scale = Vector2(2.5, 2.5)
+texture_normal = ExtResource("6")
+action = "shoot"
+visibility_mode = 1

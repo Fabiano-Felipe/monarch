@@ -1,0 +1,95 @@
+[gd_resource type="SpriteFrames" load_steps=8 format=3]
+
+; Shimo sprite sheet: 2770x1454, frame 923x727
+; Watermark in bottom margin is outside active frame area — safe to ignore
+; Row 0: idle-upright | glide-run | frost-breath-charge
+; Row 1: frost-breath-blast | hit-crystal-shatter | death-freeze
+
+[ext_resource type="Texture2D" path="res://Assets/shimo.png" id="1"]
+
+; Row 0 — col 0: idle-upright
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 923, 727)
+filter_clip = true
+
+; Row 0 — col 1: glide-run (walk)
+[sub_resource type="AtlasTexture" id="AtlasTexture_walk"]
+atlas = ExtResource("1")
+region = Rect2(923, 0, 923, 727)
+filter_clip = true
+
+; Row 0 — col 2: frost-breath-charge (side)
+[sub_resource type="AtlasTexture" id="AtlasTexture_side"]
+atlas = ExtResource("1")
+region = Rect2(1846, 0, 923, 727)
+filter_clip = true
+
+; Row 1 — col 0: frost-breath-blast (attack)
+[sub_resource type="AtlasTexture" id="AtlasTexture_attack"]
+atlas = ExtResource("1")
+region = Rect2(0, 727, 923, 727)
+filter_clip = true
+
+; Row 1 — col 1: hit-crystal-shatter
+[sub_resource type="AtlasTexture" id="AtlasTexture_hit"]
+atlas = ExtResource("1")
+region = Rect2(923, 727, 923, 727)
+filter_clip = true
+
+; Row 1 — col 2: death-freeze
+[sub_resource type="AtlasTexture" id="AtlasTexture_death"]
+atlas = ExtResource("1")
+region = Rect2(1846, 727, 923, 727)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_walk")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_side")
+}],
+"loop": false,
+"name": &"side",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 12.0,
+"texture": SubResource("AtlasTexture_attack")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_hit")
+}],
+"loop": false,
+"name": &"hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_death")
+}],
+"loop": false,
+"name": &"death",
+"speed": 6.0
+}]

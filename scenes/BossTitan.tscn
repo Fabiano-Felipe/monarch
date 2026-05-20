@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://boss_titan_001"]
+
+; Inherits TitanPlayer.tscn. BossTitan.gd replaces the root script.
+
+[ext_resource type="PackedScene" path="res://player/TitanPlayer.tscn" id="1"]
+[ext_resource type="Script" path="res://scenes/BossTitan.gd" id="2"]
+
+[node name="BossTitan" instance=ExtResource("1")]
+script = ExtResource("2")
+
+; Hide touch buttons — boss is AI-controlled
+[node name="Left" parent="UI"]
+visible = false
+
+[node name="Right" parent="UI"]
+visible = false
+
+[node name="JumpBtn" parent="UI"]
+visible = false
+
+[node name="AttackBtn" parent="UI"]
+visible = false

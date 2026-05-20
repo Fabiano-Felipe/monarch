@@ -10,22 +10,16 @@ config_version=5
 
 [application]
 
-config/name="Platformer 2D"
-config/description="This demo is a pixel art 2D platformer with graphics and sound.
-
-It shows you how to code characters and physics-based objects
-in a real game context. This is a relatively complete demo
-where the player can jump, walk on slopes, fire bullets,
-interact with enemies, and more. It contains one closed
-level, and the player is invincible, unlike the enemies."
-config/tags=PackedStringArray("2d", "demo", "official", "physics", "tilemap")
-run/main_scene="res://game_singleplayer.tscn"
-config/features=PackedStringArray("4.6")
+config/name="Titan Clash"
+config/tags=PackedStringArray("2d", "action", "platformer")
+run/main_scene="res://scenes/MainMenu.tscn"
+config/features=PackedStringArray("4.3")
 config/icon="res://icon.webp"
 
 [autoload]
 
 Music="*res://music.tscn"
+GameManager="*res://autoload/GameManager.gd"
 
 [debug]
 
@@ -33,13 +27,14 @@ gdscript/warnings/untyped_declaration=1
 
 [display]
 
-window/size/viewport_width=800
-window/size/viewport_height=480
-window/size/window_width_override=1600
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/window_width_override=540
 window/size/window_height_override=960
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep_height"
-window/stretch/scale_mode="integer"
+window/stretch/aspect="keep"
+window/stretch/scale_mode="fractional"
+screen/orientation=1
 
 [importer_defaults]
 

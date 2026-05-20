@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dwvlcsxdrm03l" path="res://game.gd" id="2"]
 [ext_resource type="PackedScene" uid="uid://cygtqanamu68e" path="res://level/level.tscn" id="3"]
-[ext_resource type="PackedScene" uid="uid://dsqy8lxrpip13" path="res://player/player.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://player/TitanPlayer.tscn" id="4"]
 [ext_resource type="PackedScene" uid="uid://nhpj5cy87771" path="res://gui/pause_menu_singleplayer.tscn" id="4_x6l06"]
+[ext_resource type="PackedScene" path="res://scenes/HUD.tscn" id="5"]
 
 [node name="Game" type="Node" unique_id=924924404]
 process_mode = 3
@@ -15,6 +16,8 @@ script = ExtResource("2")
 z_index = 3
 position = Vector2(90, 636.5)
 scale = Vector2(1, 1)
+
+[node name="HUD" parent="." instance=ExtResource("5")]
 
 [node name="InterfaceLayer" type="CanvasLayer" parent="." unique_id=837823649]
 layer = 100
